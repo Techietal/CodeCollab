@@ -1,0 +1,21 @@
+version: '3.9'
+services:
+  ws:
+    build: ../packages/realtime-server
+    ports: ["1234:1234"]
+    environment:
+      - PORT=1234
+
+  api:
+    build: ../packages/api
+    ports: ["3000:3000"]
+    environment:
+      - PORT=3000
+
+  web:
+    build: ../packages/web
+    ports: ["5173:5173"]
+    environment:
+      - VITE_WS_URL=ws://localhost:1234
+      - VITE_API_URL=http://localhost:3000
+    command: ["npm", "run", "dev", "--", "--host"]

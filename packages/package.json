@@ -1,0 +1,13 @@
+{
+  "name": "collab-code",
+  "private": true,
+  "scripts": {
+    "dev:ports:free": "kill-port 1234 3000 5173 || exit 0",
+    "dev": "concurrently -k -n ws,api,web -c blue,magenta,green \"npm --prefix packages/realtime-server run dev\" \"npm --prefix packages/api run dev\" \"npm --prefix packages/web run dev\"",
+    "dev:all": "npm run dev:ports:free && npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "kill-port": "^2.0.1"
+  }
+}
